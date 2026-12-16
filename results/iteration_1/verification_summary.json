@@ -1,0 +1,14 @@
+{
+  "n_encounters": 4000,
+  "req_sep_rate": 0.9556,
+  "req_sep_n": 270,
+  "req_fa_rate": 0.2589,
+  "req_fa_n": 846,
+  "median_confirm_range_in_view_m": 314.5,
+  "verdicts": {
+    "REQ-SEP-01": "FAIL",
+    "REQ-FA-01": "FAIL",
+    "REQ-LAT-01": "OPEN",
+    "REQ-FOR-01": "PASS"
+  }
+}

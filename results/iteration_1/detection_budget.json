@@ -1,0 +1,15 @@
+{
+  "60deg": {
+    "detection_range_50pct_m": 277.1,
+    "max_head_on_intruder_speed_ms": 60.0
+  },
+  "90deg": {
+    "detection_range_50pct_m": 160.0,
+    "max_head_on_intruder_speed_ms": 31.2
+  },
+  "120deg": {
+    "detection_range_50pct_m": 92.4,
+    "max_head_on_intruder_speed_ms": 11.7
+  },
+  "required_range_at_requirement_speed_m": 155.8
+}

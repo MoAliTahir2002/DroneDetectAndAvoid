@@ -1,0 +1,41 @@
+{
+  "range_needed_head_on_at_30ms_m": 172.6,
+  "cameras": [
+    {
+      "camera": "4K, 90 deg lens",
+      "covers_azimuth_deg": 45.0,
+      "covers_elevation_deg": 29.4,
+      "meets_field_of_regard": true,
+      "edge_margin_deg": 0.0,
+      "range_50pct_0.3m_drone_m": 96,
+      "range_50pct_0.5m_drone_m": 160
+    },
+    {
+      "camera": "4K, 100 deg lens",
+      "covers_azimuth_deg": 50.0,
+      "covers_elevation_deg": 33.8,
+      "meets_field_of_regard": true,
+      "edge_margin_deg": 5.0,
+      "range_50pct_0.3m_drone_m": 81,
+      "range_50pct_0.5m_drone_m": 134
+    },
+    {
+      "camera": "8K, 90 deg lens",
+      "covers_azimuth_deg": 45.0,
+      "covers_elevation_deg": 29.4,
+      "meets_field_of_regard": true,
+      "edge_margin_deg": 0.0,
+      "range_50pct_0.3m_drone_m": 192,
+      "range_50pct_0.5m_drone_m": 320
+    },
+    {
+      "camera": "8K, 100 deg lens",
+      "covers_azimuth_deg": 50.0,
+      "covers_elevation_deg": 33.8,
+      "meets_field_of_regard": true,
+      "edge_margin_deg": 5.0,
+      "range_50pct_0.3m_drone_m": 161,
+      "range_50pct_0.5m_drone_m": 269
+    }
+  ]
+}

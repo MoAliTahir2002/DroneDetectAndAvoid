@@ -1,0 +1,6 @@
+# Python 3.12 or newer
+numpy>=2.0
+pandas>=2.2
+matplotlib>=3.9
+tabulate>=0.9
+pytest>=8.0
