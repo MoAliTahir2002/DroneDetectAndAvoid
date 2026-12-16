@@ -1,14 +1,11 @@
-"""Step 3 (verification): check each requirement against the simulation results.
+"""Checks each requirement against the simulation results.
 
-The verdict rule was fixed before the final run. A Monte Carlo estimate has statistical
-uncertainty, so each requirement gets a 95 % confidence interval (Wilson score interval):
-- PASS:         the whole interval is on the passing side of the requirement;
-- FAIL:         the whole interval is on the failing side;
-- INCONCLUSIVE: the interval straddles the requirement, so more encounters are needed.
+Each rate gets a 95% Wilson confidence interval. PASS or FAIL only if the whole interval
+is on one side of the requirement, otherwise INCONCLUSIVE.
 
-Writes results/verification.md (requirement -> method -> result -> verdict) and the charts.
+Writes results/verification.md and the charts.
 
-Run:  python 03_verify_requirements.py   (after 02_run_encounters.py)
+Run: python 03_verify_requirements.py   (after 02_run_encounters.py)
 """
 import json
 
@@ -22,7 +19,7 @@ SEP = config.REQ_SEP_MIN_SEPARATION_M
 
 
 def wilson(successes, n, z=1.96):
-    """95 % confidence interval for a rate (Wilson score interval; honest for rates near 0 or 1)."""
+    """95% Wilson score interval for a rate (better than the normal approximation near 0 or 1)."""
     if n == 0:
         return np.nan, np.nan
     p = successes / n

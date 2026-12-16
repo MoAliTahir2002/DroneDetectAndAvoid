@@ -1,10 +1,9 @@
-"""One encounter between our drone and an intruder, simulated frame by frame.
+"""Simulates one encounter between our drone and an intruder, frame by frame.
 
-Geometry: our drone flies straight along +x at OWN_SPEED_MS. The intruder flies in a straight
-line at its own speed and heading, set up so that, if nobody manoeuvred, it would pass a chosen
-"nominal miss distance" away from us after TIME_TO_CLOSEST_APPROACH_S. Each frame:
-
-    camera observes -> tracker updates -> mode logic decides -> (after the latency) drone flies it
+Our drone flies along +x at OWN_SPEED_MS. The intruder flies a straight line set up so that,
+with no manoeuvre, it would pass at the nominal miss distance after
+TIME_TO_CLOSEST_APPROACH_S. Each frame: camera -> tracker -> mode logic -> command,
+which is flown after the latency.
 """
 from collections import deque
 

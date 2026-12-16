@@ -1,20 +1,16 @@
-"""Step 1 (analysis): how far away must the camera find an intruder, and how far can each camera see?
+"""Detection budget: how far away the camera needs to find an intruder, and how far each camera can see.
 
-Range needed. Against a drone heading straight at us, our drone must confirm the track,
-pass the decision to the flight controller, then move sideways far enough:
-    t_confirm   = 3 frames
-    t_latency   = camera-to-command delay (REQ-LAT-01)
-    t_manoeuvre = sqrt(2 * d / a_max), the time to move d metres sideways from rest,
-                  with d = required separation + margin
+Range needed (head-on, closing speed = our speed + intruder speed):
+    t_confirm    = 3 frames
+    t_latency    = camera-to-command delay (REQ-LAT-01)
+    t_manoeuvre  = sqrt(2 * d / a_max), time to move d metres sideways from rest,
+                   with d = required separation + margin
     range needed = closing speed * (t_confirm + t_latency + t_manoeuvre)
-Head-on is the worst case: the closing speed is our speed plus the intruder's.
 
-Range available. A drone of width D appears focal_px * D / r pixels wide at range r, so the
-range at which the detector finds it in 50 % of frames is focal_px * D / s50. More pixels or
-a narrower lens give a longer focal length: the camera sees further, but a narrower lens
-covers fewer directions.
+Range available: a drone of width D appears focal_px * D / r pixels wide at range r,
+so the 50% detection range is focal_px * D / s50.
 
-Run:  python 01_detection_budget.py
+Run: python 01_detection_budget.py
 """
 import json
 

@@ -1,11 +1,7 @@
-"""Step 4 (trade study): which camera? Each option flies the same encounters with the same logic.
+"""Camera trade study. Each camera option flies the same encounters (same seeds) with the
+same logic, so differences come from the camera.
 
-Every camera meets the field-of-regard requirement on paper, so the choice comes down to
-how often each one resolves conflicts and how often it manoeuvres for nothing. All options
-fly the SAME encounter geometries (same random seeds), so the differences come from the
-camera, not from luck of the draw.
-
-Run:  python 04_camera_trade_study.py      (uses all CPU cores; a few minutes)
+Run: python 04_camera_trade_study.py   (uses all CPU cores, a few minutes)
 """
 import os
 import time

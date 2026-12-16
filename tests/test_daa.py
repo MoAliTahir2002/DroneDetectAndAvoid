@@ -1,4 +1,4 @@
-"""Checks on the detect-and-avoid building blocks: run  pytest  from the project folder."""
+"""Tests for the detect-and-avoid modules. Run pytest from the project folder."""
 import sys
 from pathlib import Path
 
@@ -37,8 +37,8 @@ def test_target_behind_us_is_never_seen():
     assert all(sensor.observe(np.array([-50.0, 0, 0]), OWN_VEL, 0.5, rng, CAMERA) is None for _ in range(100))
 
 
-def test_tracker_time_to_go_is_unbiased_and_honest_about_its_uncertainty():
-    # The alert logic relies on the time to closest approach AND on how uncertain it is.
+def test_tracker_time_to_go_error_and_uncertainty():
+    # The alert logic uses the time to closest approach and its uncertainty.
     # Over 50 runs of a head-on 30 m/s closure, checked 5 s before closest approach:
     errors, sigmas = [], []
     for seed in range(50):
@@ -54,7 +54,7 @@ def test_tracker_time_to_go_is_unbiased_and_honest_about_its_uncertainty():
         sigmas.append(estimate.time_sigma_s)
     errors, sigmas = np.array(errors), np.array(sigmas)
     assert abs(errors.mean()) < 0.3                        # no systematic error (seconds)
-    assert np.mean(np.abs(errors) <= 2 * sigmas) >= 0.9    # about 95 % expected if the uncertainty is honest
+    assert np.mean(np.abs(errors) <= 2 * sigmas) >= 0.9    # should be about 95% if the uncertainty is right
 
 
 def test_the_size_rule_still_protects_the_smallest_drone():

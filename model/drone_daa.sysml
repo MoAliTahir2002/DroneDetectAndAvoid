@@ -1,5 +1,4 @@
 // Drone detect-and-avoid: SysML v2 system model (textual notation), iteration 2.
-// Requirements -> architecture -> behaviour -> analysis -> verification.
 // Values match config.py; the Monte Carlo results that verify them are in results/verification.md.
 
 package DroneDetectAndAvoid {
@@ -7,9 +6,7 @@ package DroneDetectAndAvoid {
     private import ISQ::*;
     private import SI::*;
 
-    // ==================================================================================
     // 1. Requirements
-    // ==================================================================================
     requirement def <'REQ-SEP-01'> MinimumSeparation {
         doc /* The UAV shall keep at least 20 m from an intruding drone in at least 99 % of
              * conflict encounters with intruders flying at up to 30 m/s that approach from
@@ -74,9 +71,7 @@ package DroneDetectAndAvoid {
         require fieldOfRegardRequirement;
     }
 
-    // ==================================================================================
     // 2. Architecture: parts and the data flowing between them
-    // ==================================================================================
     item def ImageFrame;
     item def Detection;          // bounding box: where the intruder is in the image and how big
     item def Track;              // estimated intruder position and velocity, with their uncertainty
@@ -141,9 +136,7 @@ package DroneDetectAndAvoid {
         exhibit state daaMode : DAAMode;
     }
 
-    // ==================================================================================
     // 3. Behaviour: detect-and-avoid modes (implemented in daa/avoidance.py)
-    // ==================================================================================
     attribute def TrackConfirmed;
     attribute def TrackLost;
     attribute def ThreatPredicted;
@@ -166,9 +159,7 @@ package DroneDetectAndAvoid {
         transition resuming_to_cruise first resuming accept CruiseRegained then cruise;
     }
 
-    // ==================================================================================
     // 4. Analysis
-    // ==================================================================================
     calc def RequiredDetectionRange {
         doc /* How far away a head-on intruder must be found (see 01_detection_budget.py). */
         in closingSpeed : SpeedValue;
@@ -188,9 +179,7 @@ package DroneDetectAndAvoid {
         return : LengthValue = targetSeparation * smallestIntruderSize / assumedMinIntruderSize;
     }
 
-    // ==================================================================================
     // 5. The design and how each requirement is verified
-    // ==================================================================================
     part droneDesign : DroneSystem;
 
     satisfy droneSpecification by droneDesign;

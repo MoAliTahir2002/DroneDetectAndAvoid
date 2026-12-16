@@ -1,16 +1,14 @@
-"""Step 2 (simulation): fly thousands of random encounters with the selected design.
+"""Runs the verification encounters with the selected design.
 
-Three sets of encounters (see ENCOUNTER_SETS in config.py):
-- conflict: intruders up to 30 m/s, inside the field of regard, that would pass within 20 m
-  if nobody manoeuvred (the scope of REQ-SEP-01);
-- harmless: the same traffic, but passing 60-100 m away (the scope of REQ-FA-01);
-- explore:  faster intruders from any direction, to show where the design stops working.
+Three sets (see ENCOUNTER_SETS in config.py):
+- conflict: intruders up to 30 m/s inside the field of regard that would pass within 20 m (REQ-SEP-01)
+- harmless: same traffic but passing 60-100 m away (REQ-FA-01)
+- explore: faster intruders from any direction, beyond the requirements
 
-Each encounter has its own random seed, so any single run can be replayed exactly. These
-seeds are not the ones used while tuning the design, so the verification is not marked
-against the same encounters the design was tuned on.
+Each encounter has its own seed so it can be replayed. These seeds are different from the
+ones used for tuning.
 
-Run:  python 02_run_encounters.py          (uses all CPU cores; a few minutes)
+Run: python 02_run_encounters.py   (uses all CPU cores, a few minutes)
 """
 import os
 import time

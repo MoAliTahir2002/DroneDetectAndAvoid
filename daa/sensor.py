@@ -1,12 +1,10 @@
-"""Forward-looking camera plus an AI detector, modelled statistically.
+"""Camera and detector model (statistical).
 
-The camera points along our drone's velocity. An intruder of width D at range r appears
-focal_px * D / r pixels wide. Small, distant targets are detected less often: detection
-probability is an S-curve in apparent size that falls to zero for a target only a pixel
-or two wide. The detector reports where the target is (bearing, small error) and how big
-it looks (size, larger error). The tracker turns apparent size into range by assuming a
-typical drone size, so every range to a drone bigger or smaller than assumed is off by
-the same fixed factor.
+The camera points along our velocity. An intruder of width D at range r appears
+focal_px * D / r pixels wide. Detection probability is an S-curve in apparent size.
+The detector reports bearing (small error) and apparent size (larger error). Range comes
+from apparent size assuming a typical drone, so a bigger or smaller drone gives a range
+that is off by a fixed factor.
 """
 import numpy as np
 

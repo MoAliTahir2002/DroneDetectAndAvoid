@@ -1,15 +1,9 @@
-"""Kalman-filter tracker for one intruder (constant-velocity model).
+"""Kalman filter tracker for one intruder (constant velocity model).
 
-State: intruder position and velocity relative to our drone (6 numbers). Each frame:
-predict where it has moved, then blend in the new measurement, weighting each by its
-uncertainty.
-
-Track management:
-- a track is confirmed after 3 detections in the last 5 frames, so one stray detection
-  cannot trigger a manoeuvre;
-- it is dropped after 0.5 s without a detection WHILE THE INTRUDER SHOULD BE IN VIEW;
-- if the intruder has left the picture (for example because we turned away from it),
-  the track is kept and predicted forward for up to 8 s. The drone "remembers" it.
+State is the intruder's position and velocity relative to our drone.
+- confirmed after 3 detections in the last 5 frames
+- dropped after 0.5 s without a detection while it should be in view
+- if it has left the picture it is predicted forward for up to 8 s
 """
 from collections import deque
 

@@ -1,4 +1,4 @@
-"""Shared chart style: one blue for single series, then orange and aqua; grey text and grid."""
+"""Chart style shared by the scripts."""
 import matplotlib
 
 matplotlib.use("Agg")

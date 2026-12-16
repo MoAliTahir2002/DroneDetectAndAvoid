@@ -1,15 +1,12 @@
-"""Step 5 (tuning record): why the threat logic uses the values in config.py.
+"""Threat logic tuning. Each variant changes one setting from the chosen design:
+- maturity gate: judge a track only once its time to go is known to within 30%
+- timing caution: treat closest approach as one standard deviation sooner
+- size caution: convert miss distances assuming a 0.35 m intruder
 
-The threat logic has three cautious settings (see daa/avoidance.py):
-- maturity gate: only judge a track once its time-to-go is known to within 30 %;
-- timing caution: treat the closest approach as one standard deviation sooner than estimated;
-- size caution: convert predicted miss distances assuming a small (0.35 m) intruder.
+Uses tuning encounters (seed 7), separate from verification (seed 42) and the camera
+trade study (seed 43).
 
-Each variant below changes one setting and flies the same encounters. These are the TUNING
-encounters (seed 7), kept separate from the verification run (seed 42) and the camera trade
-study (seed 43), so the verification result was not used to choose the settings.
-
-Run:  python 05_threat_logic_sweep.py      (uses all CPU cores; a few minutes)
+Run: python 05_threat_logic_sweep.py   (uses all CPU cores, a few minutes)
 """
 import os
 import time

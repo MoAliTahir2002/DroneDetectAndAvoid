@@ -1,26 +1,21 @@
-"""Threat assessment, the mode logic and the avoidance manoeuvre.
+"""Threat assessment, mode logic and the avoidance manoeuvre.
 
-Modes (the same state machine as in model/drone_daa.sysml):
+Modes (same state machine as model/drone_daa.sysml):
 
     cruise --track confirmed--> tracking --threat predicted--> avoiding --threat passed--> resuming
        ^                           |  ^                                                        |
        +-------track lost----------+  +-------------------cruise regained----------------------+
 
-Threat: the drone must move sideways to keep the required separation, and there is only just
-enough time left to do it. Four rules make this robust to a camera that measures direction
-well but range poorly:
-- size: a single camera cannot tell a big, distant drone from a small, close one, so predicted
-  miss distances are converted to metres assuming a small drone (assumed_min_size_m);
-- maturity: a track is only judged once its time-to-go is known to within 30 %, so the wild
-  first estimates of a new track cannot trigger a manoeuvre;
-- timing: the closest approach is treated as one standard deviation sooner than estimated,
-  because acting late is worse than acting early;
-- persistence: 3 threat frames are needed in the last 5, not one.
+A threat is raised when the drone needs to move sideways to keep the required separation
+and there is only just enough time left to do it. One camera measures direction well but
+range badly, so:
+- miss distances are converted assuming a small drone (assumed_min_size_m)
+- a track is only judged once its time to go is known to within 30%
+- closest approach is treated as one standard deviation sooner than estimated
+- an alert needs 3 threat frames in the last 5
 
-Manoeuvre: accelerate at full power away from where the intruder will pass, never towards it.
-The direction is fixed when the alert is raised, so noise cannot make the drone weave. The
-manoeuvre is held until the closest approach has passed with confidence, even if the camera
-loses the intruder.
+The manoeuvre is full acceleration away from where the intruder will pass. The direction is
+fixed at the alert and held until closest approach has passed, even if the track is lost.
 """
 from collections import deque
 from dataclasses import dataclass
