@@ -2,9 +2,12 @@
 
 Modes (same state machine as model/drone_daa.sysml):
 
-    cruise --track confirmed--> tracking --threat predicted--> avoiding --threat passed--> resuming
-       ^                           |  ^                                                        |
-       +-------track lost----------+  +-------------------cruise regained----------------------+
+    cruise to tracking      when a track is confirmed
+    tracking to cruise      when the track is lost
+    tracking to avoiding    when a threat is predicted
+    avoiding to resuming    when the threat has passed
+    resuming to avoiding    when a new threat is predicted
+    resuming to tracking    when the cruise velocity is regained (or to cruise if the track is gone)
 
 A threat is raised when the drone needs to move sideways to keep the required separation
 and there is only just enough time left to do it. One camera measures direction well but
@@ -39,7 +42,7 @@ class Prediction:
 
 @dataclass
 class Command:
-    """What the detect-and-avoid computer tells the flight controller."""
+    """What the detect and avoid computer tells the flight controller."""
     mode: str = "cruise"
     direction: np.ndarray | None = None   # escape direction while avoiding
     accelerate: bool = False              # False while avoiding = hold the current velocity
@@ -49,7 +52,7 @@ def predict_closest_approach(x, P):
     """Closest approach from a track (state x, covariance P), assuming straight relative motion.
 
     Time of closest approach: t = -(r . v) / |v|^2. The uncertainties come from the track's
-    covariance by first-order error propagation (gradient^T P gradient).
+    covariance by first order error propagation (gradient^T P gradient).
     """
     r, v = x[:3], x[3:]
     speed2 = max(float(v @ v), 1e-9)
@@ -71,7 +74,7 @@ def escape_direction(prediction, rel_pos, rel_vel, own_vel):
     """Unit vector to accelerate along: directly away from where the intruder will pass.
 
     If the passing side is not known (predicted miss smaller than its uncertainty), turn right
-    and climb, at right angles to the relative motion ("both turn right" is the head-on
+    and climb, at right angles to the relative motion ("both turn right" is the head on
     convention pilots use). Either way, any part of the direction that points towards the
     intruder is removed: speeding towards it would bring the closest approach sooner.
     """

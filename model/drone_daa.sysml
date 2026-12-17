@@ -1,4 +1,4 @@
-// Drone detect-and-avoid: SysML v2 system model (textual notation), iteration 2.
+// Drone detect and avoid: SysML v2 system model (textual notation), iteration 2.
 // Values match config.py; the Monte Carlo results that verify them are in results/verification.md.
 
 package DroneDetectAndAvoid {
@@ -63,7 +63,7 @@ package DroneDetectAndAvoid {
     }
 
     requirement droneSpecification {
-        doc /* Top-level detect-and-avoid specification for the UAV. */
+        doc /* Top level detect and avoid specification for the UAV. */
         subject uav : DroneSystem;
         require separationRequirement;
         require falseAlertRequirement;
@@ -98,7 +98,7 @@ package DroneDetectAndAvoid {
         port detectionsOut : DetectionPort;
     }
     part def Tracker {
-        doc /* Kalman filter with a constant-velocity model. Confirms a track after 3 detections in
+        doc /* Kalman filter with a constant velocity model. Confirms a track after 3 detections in
              * 5 frames; drops it after 0.5 s without a detection while the intruder should be in
              * view; keeps predicting it for up to 8 s after it leaves the picture. */
         port detectionsIn : ~DetectionPort;
@@ -111,7 +111,7 @@ package DroneDetectAndAvoid {
         attribute assumedMinIntruderSize : LengthValue = 0.35 [m]; // range from size: assume a small drone
         attribute assumedTypicalIntruderSize : LengthValue = 0.5 [m];
         attribute timeMargin : TimeValue = 2 [s];
-        attribute maxRelativeTimeError : Real = 0.3;              // judge a track only when its time-to-go is within 30 %
+        attribute maxRelativeTimeError : Real = 0.3;              // judge a track only when its time to go is within 30 %
         port tracksIn : ~TrackPort;
         port commandOut : CommandPort;
     }
@@ -136,7 +136,7 @@ package DroneDetectAndAvoid {
         exhibit state daaMode : DAAMode;
     }
 
-    // 3. Behaviour: detect-and-avoid modes (implemented in daa/avoidance.py)
+    // 3. Behaviour: detect and avoid modes (implemented in daa/avoidance.py)
     attribute def TrackConfirmed;
     attribute def TrackLost;
     attribute def ThreatPredicted;
@@ -161,7 +161,7 @@ package DroneDetectAndAvoid {
 
     // 4. Analysis
     calc def RequiredDetectionRange {
-        doc /* How far away a head-on intruder must be found (see 01_detection_budget.py). */
+        doc /* How far away a head on intruder must be found (see 01_detection_budget.py). */
         in closingSpeed : SpeedValue;
         in confirmTime : TimeValue;
         in latency : TimeValue;

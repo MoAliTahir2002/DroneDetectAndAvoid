@@ -16,7 +16,7 @@ MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", 
 def rate_dot_chart(table, label_col, sep_limit_pct, fa_limit_pct, suptitle, path):
     """Two panels of dots with 95 % confidence intervals: conflicts resolved, and false alerts.
 
-    Dots, not bars: the left axis is zoomed in (rates of 90-100 %), and bars on an axis that
+    Dots, not bars: the left axis is zoomed in (rates of 90 to 100 %), and bars on an axis that
     does not start at zero would exaggerate the differences.
     """
     fig, (left, right) = plt.subplots(1, 2, figsize=(10, 0.55 * len(table) + 1.6), sharey=True)

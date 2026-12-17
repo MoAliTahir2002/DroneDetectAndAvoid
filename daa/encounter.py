@@ -2,7 +2,7 @@
 
 Our drone flies along +x at OWN_SPEED_MS. The intruder flies a straight line set up so that,
 with no manoeuvre, it would pass at the nominal miss distance after
-TIME_TO_CLOSEST_APPROACH_S. Each frame: camera -> tracker -> mode logic -> command,
+TIME_TO_CLOSEST_APPROACH_S. Each frame goes camera, tracker, mode logic, then command,
 which is flown after the latency.
 """
 from collections import deque

@@ -1,8 +1,8 @@
 """Detection budget: how far away the camera needs to find an intruder, and how far each camera can see.
 
-Range needed (head-on, closing speed = our speed + intruder speed):
+Range needed (head on, closing speed = our speed + intruder speed):
     t_confirm    = 3 frames
-    t_latency    = camera-to-command delay (REQ-LAT-01)
+    t_latency    = camera to command delay (REQ-LAT-01)
     t_manoeuvre  = sqrt(2 * d / a_max), time to move d metres sideways from rest,
                    with d = required separation + margin
     range needed = closing speed * (t_confirm + t_latency + t_manoeuvre)
@@ -53,7 +53,7 @@ def main():
 
     fig, ax = plt.subplots(figsize=(8.5, 5))
     ax.plot(speeds, need, color=INK_2, linewidth=2.5)
-    ax.text(speeds[-1], need[-1], "  range needed\n  (head-on)", color=INK_2, va="center", fontsize=9)
+    ax.text(speeds[-1], need[-1], "  range needed\n  (head on)", color=INK_2, va="center", fontsize=9)
     for cam, colour in zip(config.CAMERA_OPTIONS, COLOURS):
         r = detection_range_50(cam, SMALL)
         ax.axhline(r, color=colour, linewidth=2, linestyle="--" if cam != config.DESIGN.camera else "-")

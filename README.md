@@ -1,6 +1,6 @@
-# Drone detect-and-avoid
+# Drone detect and avoid
 
-Camera-based detect-and-avoid for a small autonomous drone. The requirements, architecture and flight modes are modelled in SysML v2. The design is then tested in a Python simulation of thousands of drone-on-drone encounters, with each requirement checked against the results.
+Detect and avoid for a small autonomous drone, using one camera. The requirements, architecture and flight modes are modelled in SysML v2. The design is then tested in a Python simulation of thousands of encounters between drones, with each requirement checked against the results.
 
 Where it stands: 3 of the 4 requirements pass. 99.5% of conflicts were resolved against a 99% requirement. 1.0% of harmless encounters caused a manoeuvre against a 5% limit. Latency is still open because it can only be measured once the detector runs on real hardware. The camera and detector figures are assumptions until they are calibrated on real drone video.
 
@@ -17,12 +17,12 @@ The system has five stages: camera, object detector, Kalman filter tracker, thre
 
 ## Results
 
-The final design was tested on 9,000 encounters that were not used for any tuning. There were 3,000 conflicts, 3,000 harmless encounters and 3,000 faster or wider-angle encounters outside the scope of the requirements. The pass/fail rule was set before the run. A requirement passes or fails only if its whole 95% confidence interval is on one side of the limit. Otherwise the result is inconclusive. The full report is in `results/verification.md`.
+The final design was tested on 9,000 encounters that were not used for any tuning. There were 3,000 conflicts, 3,000 harmless encounters and 3,000 faster or wider angle encounters outside the scope of the requirements. The pass/fail rule was set before the run. A requirement passes or fails only if its whole 95% confidence interval is on one side of the limit. Otherwise the result is inconclusive. The full report is in `results/verification.md`.
 
 | Requirement | Result | Verdict |
 |---|---|---|
-| REQ-SEP-01 | 99.5% of 3,000 conflicts resolved (95% CI 99.2-99.7%). With no avoidance none are resolved | Pass |
-| REQ-FA-01 | 1.0% of 3,000 harmless encounters caused a manoeuvre (95% CI 0.7-1.4%) | Pass |
+| REQ-SEP-01 | 99.5% of 3,000 conflicts resolved (95% CI 99.2 to 99.7%). With no avoidance none are resolved | Pass |
+| REQ-FA-01 | 1.0% of 3,000 harmless encounters caused a manoeuvre (95% CI 0.7 to 1.4%) | Pass |
 | REQ-LAT-01 | 0.2 s assumed in every run. Needs measuring on a real detector | Open |
 | REQ-FOR-01 | The camera covers ±50° x ±34° | Pass |
 
@@ -30,14 +30,14 @@ In a typical conflict the intruder is confirmed 373 m away. The alert comes 6.0 
 
 15 conflicts were not resolved. Each one can be replayed from its `encounter_id`.
 
-- 11 were slow intruders (closing at 5-11 m/s) coming from 34-45° off the nose. They drifted out of the camera view well before closest approach. The tracker kept them for 8 s but the alert rule waits for the last safe moment, so the track was dropped first.
+- 11 were slow intruders (closing at 5 to 11 m/s) coming from 34 to 45° off the nose. They drifted out of the camera view well before closest approach. The tracker kept them for 8 s but the alert rule waits for the last safe moment, so the track was dropped first.
 - 2 alerted slightly late and passed at 18.9 m and 19.95 m.
 - 1 slow intruder near the nose was tracked the whole time. The alert rule came within 0.3 s of triggering but never did (closest pass 14.7 m).
 - 1 small 0.33 m drone at the very edge of the field of regard (45°) was never confirmed.
 
 The next design change would be an earlier alert for intruders that are about to leave the camera view.
 
-Outside the requirements, 98-100% of conflicts inside the field of regard are resolved for intruders up to 40 m/s. This drops to 92% at 40-45 m/s. Outside the camera view the drone is blind, so conflicts from the side or behind mostly aren't resolved. Covering those would need more cameras or another sensor, which is why REQ-FOR-01 is limited to ±45°. Almost all false manoeuvres come from the largest drones (4.1% for 0.7-0.8 m drones) because they look closer than they are.
+Outside the requirements, 98 to 100% of conflicts inside the field of regard are resolved for intruders up to 40 m/s. This drops to 92% at 40 to 45 m/s. Outside the camera view the drone is blind, so conflicts from the side or behind mostly aren't resolved. Covering those would need more cameras or another sensor, which is why REQ-FOR-01 is limited to ±45°. Almost all false manoeuvres come from the largest drones (4.1% for 0.7 to 0.8 m drones) because they look closer than they are.
 
 ![Conflicts resolved against intruder speed](results/success_vs_speed.png)
 ![Conflicts resolved against approach direction](results/success_vs_direction.png)
@@ -50,12 +50,12 @@ This used a 4K camera with a 90° lens. The alert rule was simple: manoeuvre if 
 
 | Requirement | Result | Verdict |
 |---|---|---|
-| REQ-SEP-01 | 95.6% of 270 conflicts resolved (95% CI 92.4-97.4%) | Fail |
-| REQ-FA-01 | 25.9% of 846 harmless encounters caused a manoeuvre (95% CI 23.0-28.9%) | Fail |
+| REQ-SEP-01 | 95.6% of 270 conflicts resolved (95% CI 92.4 to 97.4%) | Fail |
+| REQ-FA-01 | 25.9% of 846 harmless encounters caused a manoeuvre (95% CI 23.0 to 28.9%) | Fail |
 
 There were two causes.
 
-1. Every unresolved conflict in scope came from 41-45° off the nose. With a 90° lens the ±45° requirement sits right at the edge of the image, so these intruders were seen late or drifted out of view.
+1. Every unresolved conflict in scope came from 41 to 45° off the nose. With a 90° lens the ±45° requirement sits right at the edge of the image, so these intruders were seen late or drifted out of view.
 2. One camera can't measure range directly. The tracker estimates it from how big the intruder looks, assuming a 0.5 m drone. A 0.8 m drone looks closer than it really is, so its predicted miss distance comes out too small. The old rule gave false manoeuvres for 55% of large drones and 1.5% of small ones.
 
 ### Second version
@@ -78,7 +78,7 @@ Testing was also changed. Each requirement has its own set of encounters and the
 
 ## Camera trade study
 
-A wider lens covers more sky but makes distant drones smaller in the image, so they're seen later. A higher resolution sensor puts more pixels on the same drone. To avoid a head-on intruder at 30 m/s, our drone (15 m/s, 0.4 g manoeuvre) needs to confirm it about 173 m away (`01_detection_budget.py`).
+A wider lens covers more sky but makes distant drones smaller in the image, so they're seen later. A higher resolution sensor puts more pixels on the same drone. To avoid a head on intruder at 30 m/s, our drone (15 m/s, 0.4 g manoeuvre) needs to confirm it about 173 m away (`01_detection_budget.py`).
 
 | Camera | Coverage | 50% detection range, 0.3 m drone | 50% detection range, 0.5 m drone |
 |---|---|---|---|
@@ -87,16 +87,16 @@ A wider lens covers more sky but makes distant drones smaller in the image, so t
 | 8K, 90° lens | ±45° x ±29° | 192 m | 320 m |
 | 8K, 100° lens (chosen) | ±50° x ±34° | 161 m | 269 m |
 
-For the smallest drone, the chosen camera's 161 m is a bit short of the 173 m needed head-on at 30 m/s ([chart](results/detection_budget.png)). In the simulation this is still enough. At 30 frames per second a drone seen in a bit under half the frames still gives 3 detections in 5 frames within a fraction of a second.
+For the smallest drone, the chosen camera's 161 m is a bit short of the 173 m needed head on at 30 m/s ([chart](results/detection_budget.png)). In the simulation this is still enough. At 30 frames per second a drone seen in a bit under half the frames still gives 3 detections in 5 frames within a fraction of a second.
 
 All four cameras meet the field of regard requirement on paper. Each one then flew the same 500 conflicts and 500 harmless encounters with the same logic (`04_camera_trade_study.py`).
 
 | Camera | Conflicts resolved (95% CI) | Harmless encounters with a manoeuvre (95% CI) |
 |---|---|---|
-| 4K, 90° lens | 93.4% (90.9-95.3) | 1.6% (0.8-3.1) |
-| 4K, 100° lens | 93.6% (91.1-95.4) | 1.6% (0.8-3.1) |
-| 8K, 90° lens | 97.6% (95.9-98.6) | 0.6% (0.2-1.7) |
-| 8K, 100° lens (chosen) | 99.2% (98.0-99.7) | 0.4% (0.1-1.4) |
+| 4K, 90° lens | 93.4% (90.9 to 95.3) | 1.6% (0.8 to 3.1) |
+| 4K, 100° lens | 93.6% (91.1 to 95.4) | 1.6% (0.8 to 3.1) |
+| 8K, 90° lens | 97.6% (95.9 to 98.6) | 0.6% (0.2 to 1.7) |
+| 8K, 100° lens (chosen) | 99.2% (98.0 to 99.7) | 0.4% (0.1 to 1.4) |
 
 ![Camera trade study](results/camera_trade_study.png)
 
@@ -108,12 +108,12 @@ Each variant changes one setting from the chosen design and flies the same 400 c
 
 | Variant | Conflicts resolved (95% CI) | Harmless encounters with a manoeuvre (95% CI) |
 |---|---|---|
-| Chosen design | 99.5% (98.2-99.9) | 0.25% (0.0-1.4) |
-| Maturity gate 40% | 99.5% (98.2-99.9) | 1.50% (0.7-3.2) |
-| Maturity gate 50% | 99.8% (98.6-100.0) | 3.75% (2.3-6.1) |
-| No timing caution | 98.5% (96.8-99.3) | 0.25% (0.0-1.4) |
-| Size caution for a 0.30 m drone | 99.5% (98.2-99.9) | 5.00% (3.3-7.6) |
-| No size caution (trust the 0.5 m guess) | 98.5% (96.8-99.3) | 0.00% (0.0-1.0) |
+| Chosen design | 99.5% (98.2 to 99.9) | 0.25% (0.0 to 1.4) |
+| Maturity gate 40% | 99.5% (98.2 to 99.9) | 1.50% (0.7 to 3.2) |
+| Maturity gate 50% | 99.8% (98.6 to 100.0) | 3.75% (2.3 to 6.1) |
+| No timing caution | 98.5% (96.8 to 99.3) | 0.25% (0.0 to 1.4) |
+| Size caution for a 0.30 m drone | 99.5% (98.2 to 99.9) | 5.00% (3.3 to 7.6) |
+| No size caution (trust the 0.5 m guess) | 98.5% (96.8 to 99.3) | 0.00% (0.0 to 1.0) |
 
 ![Threat logic tuning](results/threat_logic_sweep.png)
 
@@ -128,7 +128,7 @@ The maturity gate has the biggest effect on false alerts. Loosening it from 30% 
 | `daa/sensor.py` | Camera and detector model: field of view, detection probability against apparent size, bearing and size errors |
 | `daa/tracker.py` | Kalman filter (constant velocity) with track confirmation (3 of 5 frames), coasting and dropping |
 | `daa/avoidance.py` | Closest approach prediction with its uncertainty, the threat rule, mode logic and the escape manoeuvre |
-| `daa/encounter.py` | Random encounter geometry and the frame-by-frame simulation, including the 0.2 s latency |
+| `daa/encounter.py` | Random encounter geometry and the frame by frame simulation, including the 0.2 s latency |
 | `01_detection_budget.py` | Detection budget for the camera table |
 | `02_run_encounters.py` | Runs the 9,000 encounters. Each has its own seed so any one can be replayed |
 | `03_verify_requirements.py` | Verification report (`results/verification.md`) and charts |
@@ -168,7 +168,7 @@ python 05_threat_logic_sweep.py     # about 5 minutes
 - One intruder at a time, flying in a straight line. No clutter, birds or false detections yet.
 - Our drone is modelled as a point with speed and acceleration limits, not a full flight dynamics model.
 - The camera and detector model is statistical until it's calibrated on real video. The 0.2 s latency is assumed, not measured.
-- Intruders are 0.3-0.8 m drones. Anything smaller is outside the design.
+- Intruders are 0.3 to 0.8 m drones. Anything smaller is outside the design.
 
 ## Author
 

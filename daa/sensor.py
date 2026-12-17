@@ -55,7 +55,7 @@ def observe(rel_pos, own_vel, true_size_m, rng, camera):
     line_of_sight = np.cos(el) * np.cos(az) * fwd + np.cos(el) * np.sin(az) * left + np.sin(el) * up
 
     # Uncertainty: large along the line of sight (range from size), small across it (bearing).
-    # Only the frame-to-frame size noise goes in here. A drone bigger or smaller than assumed
+    # Only the frame to frame size noise goes in here. A drone bigger or smaller than assumed
     # scales the whole track by a fixed factor that no filter can remove.
     sigma_range = range_est * config.SIZE_NOISE_FRACTION
     sigma_cross = range_est * sigma_angle

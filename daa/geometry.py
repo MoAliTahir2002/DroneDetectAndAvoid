@@ -7,7 +7,7 @@ def unit(v):
 
 
 def closest_approach(rel_pos, rel_vel):
-    """Time and distance of closest approach for straight-line motion.
+    """Time and distance of closest approach for straight line motion.
 
     rel_pos, rel_vel: intruder position and velocity relative to our drone.
     Distance at time t is |rel_pos + rel_vel t|; it is smallest at t = -(rel_pos . rel_vel) / |rel_vel|^2.

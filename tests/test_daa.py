@@ -1,4 +1,4 @@
-"""Tests for the detect-and-avoid modules. Run pytest from the project folder."""
+"""Tests for the detect and avoid modules. Run pytest from the project folder."""
 import sys
 from pathlib import Path
 
@@ -39,7 +39,7 @@ def test_target_behind_us_is_never_seen():
 
 def test_tracker_time_to_go_error_and_uncertainty():
     # The alert logic uses the time to closest approach and its uncertainty.
-    # Over 50 runs of a head-on 30 m/s closure, checked 5 s before closest approach:
+    # Over 50 runs of a head on 30 m/s closure, checked 5 s before closest approach:
     errors, sigmas = [], []
     for seed in range(50):
         rng, tracker, dt = np.random.default_rng(seed), Tracker(), 1 / CAMERA.frame_rate_hz

@@ -17,20 +17,20 @@ REQ_SEP_MAX_INTRUDER_SPEED_MS = 30.0  # REQ-SEP-01: fastest intruder covered (in
 REQ_FA_MAX_FALSE_ALERT_RATE = 0.05    # REQ-FA-01: at most 5 % of harmless encounters trigger a manoeuvre
 REQ_FA_HARMLESS_MISS_M = 60.0         #   "harmless" = would pass at least 60 m away with no action
 REQ_LAT_MAX_LATENCY_S = 0.2           # REQ-LAT-01: camera frame to manoeuvre command
-REQ_FOR_HALF_AZIMUTH_DEG = 45.0       # REQ-FOR-01: +/-45 deg either side of the flight path
-REQ_FOR_HALF_ELEVATION_DEG = 20.0     # REQ-FOR-01: +/-20 deg above and below it
+REQ_FOR_HALF_AZIMUTH_DEG = 45.0       # REQ-FOR-01: ±45 deg either side of the flight path
+REQ_FOR_HALF_ELEVATION_DEG = 20.0     # REQ-FOR-01: ±20 deg above and below it
 
 # Own drone
 OWN_SPEED_MS = 15.0
 OWN_MAX_SPEED_MS = 22.0
 OWN_MAX_ACCEL_MS2 = 4.0               # manoeuvre limit (about 0.4 g)
-DAA_LATENCY_S = 0.2                   # assumed camera-to-command delay: the most REQ-LAT-01 allows
+DAA_LATENCY_S = 0.2                   # assumed camera to command delay: the most REQ-LAT-01 allows
 
 
 # Camera: the main design decision
 @dataclass(frozen=True)
 class Camera:
-    """A forward-looking camera. More pixels see further; a wider lens watches more sky."""
+    """A camera looking forward. More pixels see further; a wider lens watches more sky."""
     name: str
     image_width_px: int
     hfov_deg: float                   # horizontal field of view
@@ -67,7 +67,7 @@ CONFIRM_HITS, CONFIRM_WINDOW = 3, 5   # confirm a track after 3 detections in th
 DROP_AFTER_MISSING_S = 0.5            # drop it after 0.5 s without a detection while it should be in view
 COAST_LIMIT_S = 8.0                   # remember an intruder that left the picture for up to 8 s
 TRACKER_ACCEL_NOISE_MS2 = 3.0         # how hard the tracker assumes the intruder might manoeuvre
-INITIAL_SPEED_UNCERTAINTY_MS = 30.0   # before its speed is measured, assume the intruder is hovering, +/- this
+INITIAL_SPEED_UNCERTAINTY_MS = 30.0   # before its speed is measured, assume the intruder is hovering, ± this
 
 
 # Alerting and avoidance logic
@@ -80,7 +80,7 @@ class Design:
     # a 0.3 m drone still gets (0.3 / 0.35) x 25 m = 21.4 m
     time_margin_s: float = 2.0        # alert this long before the last moment a manoeuvre could still work
     time_sigmas: float = 1.0          # treat the closest approach as this many standard deviations sooner than estimated
-    max_relative_time_error: float = 0.3  # only judge a track once its time-to-go is known to within 30 %
+    max_relative_time_error: float = 0.3  # only judge a track once its time to go is known to within 30 %
 
 
 ALERT_PERSIST_HITS, ALERT_PERSIST_WINDOW = 3, 5   # alert on 3 threat frames in the last 5, not on one
@@ -97,7 +97,7 @@ ENCOUNTER_SETS = {
     # Scope of REQ-SEP-01: conflicts, intruders up to 30 m/s, approaching inside the field of regard
     "conflict": {"speed_ms": (5.0, REQ_SEP_MAX_INTRUDER_SPEED_MS), "miss_m": (0.0, REQ_SEP_MIN_SEPARATION_M),
                  "inside_field_of_regard": True},
-    # Scope of REQ-FA-01: the same traffic, but passing 60-100 m away
+    # Scope of REQ-FA-01: the same traffic, but passing 60 to 100 m away
     "harmless": {"speed_ms": (5.0, REQ_SEP_MAX_INTRUDER_SPEED_MS), "miss_m": (REQ_FA_HARMLESS_MISS_M, 100.0),
                  "inside_field_of_regard": True},
     # Beyond the requirements: faster intruders from any direction, to see where the design breaks

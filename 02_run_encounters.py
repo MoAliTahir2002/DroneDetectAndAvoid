@@ -2,7 +2,7 @@
 
 Three sets (see ENCOUNTER_SETS in config.py):
 - conflict: intruders up to 30 m/s inside the field of regard that would pass within 20 m (REQ-SEP-01)
-- harmless: same traffic but passing 60-100 m away (REQ-FA-01)
+- harmless: same traffic but passing 60 to 100 m away (REQ-FA-01)
 - explore: faster intruders from any direction, beyond the requirements
 
 Each encounter has its own seed so it can be replayed. These seeds are different from the

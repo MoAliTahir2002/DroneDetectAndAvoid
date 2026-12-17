@@ -9,7 +9,7 @@ Verdict rule (fixed before the run): PASS or FAIL only if the whole 95 % confide
 | REQ-SEP-01    | >= 20 m separation in >= 99% of conflicts (intruders <= 30 m/s inside the field of regard) | Monte Carlo simulation               | 99.50% of 3000 (95 % CI 99.18% to 99.70%); 0 % with no avoidance  | PASS      |
 | REQ-FA-01     | <= 5% of harmless encounters (miss >= 60 m) cause a manoeuvre                              | Monte Carlo simulation               | 1.00% of 3000 (95 % CI 0.70% to 1.42%)                            | PASS      |
 | REQ-LAT-01    | <= 0.2 s from camera frame to manoeuvre command                                            | Analysis (modelled as a fixed delay) | 0.2 s assumed in every run; must be measured on the real detector | OPEN      |
-| REQ-FOR-01    | Camera covers +/-45 deg azimuth and +/-20 deg elevation                                    | Inspection of the design             | +/-50 deg x +/-34 deg                                             | PASS      |
+| REQ-FOR-01    | Camera covers ±45 deg azimuth and ±20 deg elevation                                        | Inspection of the design             | ±50 deg x ±34 deg                                                 | PASS      |
 
 Conflicts not resolved: 15 of 3000. Closest pass: 6.9 m (intruder 0.45 m wide at 12 m/s, closing at 5 m/s).
 

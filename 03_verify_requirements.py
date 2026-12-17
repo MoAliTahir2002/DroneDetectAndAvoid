@@ -83,9 +83,9 @@ def main():
         ("REQ-LAT-01", f"<= {config.REQ_LAT_MAX_LATENCY_S} s from camera frame to manoeuvre command",
          "Analysis (modelled as a fixed delay)",
          f"{config.DAA_LATENCY_S} s assumed in every run; must be measured on the real detector", "OPEN"),
-        ("REQ-FOR-01", f"Camera covers +/-{config.REQ_FOR_HALF_AZIMUTH_DEG:.0f} deg azimuth and "
-                       f"+/-{config.REQ_FOR_HALF_ELEVATION_DEG:.0f} deg elevation",
-         "Inspection of the design", f"+/-{cam.hfov_deg / 2:.0f} deg x +/-{cam.vfov_deg / 2:.0f} deg",
+        ("REQ-FOR-01", f"Camera covers ±{config.REQ_FOR_HALF_AZIMUTH_DEG:.0f} deg azimuth and "
+                       f"±{config.REQ_FOR_HALF_ELEVATION_DEG:.0f} deg elevation",
+         "Inspection of the design", f"±{cam.hfov_deg / 2:.0f} deg x ±{cam.vfov_deg / 2:.0f} deg",
          "PASS" if cam.hfov_deg / 2 >= config.REQ_FOR_HALF_AZIMUTH_DEG
          and cam.vfov_deg / 2 >= config.REQ_FOR_HALF_ELEVATION_DEG else "FAIL"),
     ]
@@ -108,7 +108,7 @@ def main():
                 "nominal_miss_m", "confirmed_range_m", "alert_time_to_go_s", "min_separation_m"]
         md += ["Every unresolved conflict (replay one with its encounter_id):", "",
                failures[cols].round(2).to_markdown(index=False), ""]
-    (config.RESULTS_DIR / "verification.md").write_text("\n".join(md) + "\n")
+    (config.RESULTS_DIR / "verification.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     print(table.to_string(index=False))
 
     # Where the design stops working: faster intruders and wider approach angles (explore set)
@@ -126,7 +126,7 @@ def main():
                marks=[(config.REQ_FOR_HALF_AZIMUTH_DEG, f"field of regard ±{config.REQ_FOR_HALF_AZIMUTH_DEG:.0f}°"),
                       (cam.hfov_deg / 2, f"camera edge ±{cam.hfov_deg / 2:.0f}°")])
 
-    # False alerts by intruder size: the range-from-size ambiguity
+    # False alerts by intruder size: the range from size ambiguity
     groups = harmless.groupby(pd.cut(harmless["true_size_m"], np.arange(0.3, 0.81, 0.1)), observed=False)["manoeuvred"]
     rate = groups.mean() * 100
     fig, ax = plt.subplots(figsize=(7, 4.2))
