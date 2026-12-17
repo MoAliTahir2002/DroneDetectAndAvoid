@@ -2,7 +2,7 @@
 
 Camera-based detect-and-avoid for a small autonomous drone. The requirements, architecture and flight modes are modelled in SysML v2. The design is then tested in a Python simulation of thousands of drone-on-drone encounters, with each requirement checked against the results.
 
-Where it stands (December 2026): 3 of the 4 requirements pass. 99.5% of conflicts were resolved against a 99% requirement. 1.0% of harmless encounters caused a manoeuvre against a 5% limit. Latency is still open because it can only be measured once the detector runs on real hardware. The camera and detector figures are assumptions until they are calibrated on real drone video.
+Where it stands: 3 of the 4 requirements pass. 99.5% of conflicts were resolved against a 99% requirement. 1.0% of harmless encounters caused a manoeuvre against a 5% limit. Latency is still open because it can only be measured once the detector runs on real hardware. The camera and detector figures are assumptions until they are calibrated on real drone video.
 
 The system has five stages: camera, object detector, Kalman filter tracker, threat assessment and the flight controller. The drone switches between four modes (cruise, tracking, avoiding, resuming). Each encounter is simulated frame by frame at 30 frames per second.
 
@@ -44,7 +44,7 @@ Outside the requirements, 98-100% of conflicts inside the field of regard are re
 
 ## How the design changed
 
-### First version (14 December 2026)
+### First version
 
 This used a 4K camera with a 90° lens. The alert rule was simple: manoeuvre if the predicted miss distance is under 40 m within the next 15 s, using the tracker's range estimate as if it were exact. Two requirements failed. The full results are kept in `results/iteration_1/`.
 
@@ -58,7 +58,7 @@ There were two causes.
 1. Every unresolved conflict in scope came from 41-45° off the nose. With a 90° lens the ±45° requirement sits right at the edge of the image, so these intruders were seen late or drifted out of view.
 2. One camera can't measure range directly. The tracker estimates it from how big the intruder looks, assuming a 0.5 m drone. A 0.8 m drone looks closer than it really is, so its predicted miss distance comes out too small. The old rule gave false manoeuvres for 55% of large drones and 1.5% of small ones.
 
-### Second version (16 December 2026)
+### Second version
 
 The camera was changed to an 8K sensor with a 100° lens, chosen from the trade study below. It gives 5° of margin beyond the ±45° requirement and can see a 0.3 m drone at 161 m (50% detection chance per frame).
 

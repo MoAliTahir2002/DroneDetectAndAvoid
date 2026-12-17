@@ -1,4 +1,4 @@
-# Iteration 1 results (14 December 2026)
+# Iteration 1 results
 
 These files were produced by the first version of the design, before the changes described in the
 project README ("Design history"). They are kept so the iteration can be traced.
